@@ -1,17 +1,30 @@
-# photo_of_the_day
+# Лабораторная работа №5. Асинхронность в Dart и Flutter. 
+## Чешуина А.Д., Антонова П.А.
+## Стек и версии
+Flutter версия, Dart версия, платформа: Web (Chrome), пакет: http.
+## Как запустить
+1. `git clone <url>`
+2. `cd photo_of_the_day`
+3. `flutter pub get`
+4. `flutter run -d chrome`
+## Изучили
+- Основы асинхронного программирования в Dart: Future, async/await.
+- Загрузку данных из сети с помощью пакета http.
+- Управление состояниями загрузки, ошибок и данных во Flutter.
+## Ответы на вопросы
+1. 
+Future<T> — это объект, который «обещает» вернуть значение типа T в будущем. В отличие от обычного синхронного возврата, Future не блокирует выполнение программы. Результат станет доступен только спустя некоторое время (например, после ответа сервера), а пока программа продолжает работать.
 
-A new Flutter project.
+2. 
+await приостанавливает выполнение только текущей асинхронной функции до завершения Future. При этом весь остальной код приложения (включая UI) продолжает работать. Поток выполнения не блокируется полностью — это главное отличие от синхронного ожидания.
 
-## Getting Started
+3. 
+- Первый вызов — перед началом загрузки: устанавливает _isLoading = true, сбрасывает предыдущие _imageUrl и _errorMessage. Это вызывает появление индикатора загрузки в UI.
+- Второй вызов — после получения данных или ошибки: скрывает индикатор загрузки и показывает результат (картинку или сообщение об ошибке).
 
-This project is a starting point for a Flutter application.
+4. 
+В Dart функции — это объекты. Передавая _fetchPhoto без скобок, мы передаём ссылку на функцию, а не результат её вызова. Тогда Flutter сможет вызвать её при нажатии кнопки. Если написать _fetchPhoto(), функция выполнится сразу при построении виджета, что неверно.
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+5. 
+- Image.network() — загружает изображение по URL из интернета. Требует наличия сети, автоматически управляет кешированием.
+- Image.asset() — загружает изображение из локальных файлов проекта (папка assets). Работает без интернета, быстрее, но изображения нужно добавлять в проект заранее.
